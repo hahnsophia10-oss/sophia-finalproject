@@ -2,54 +2,67 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Soph in Stereo</title>
     <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400..700&family=Patrick+Hand&display=swap" rel="stylesheet">
-  </head> 
+  </head>
   <style>
-    
+    html {
+      scroll-behavior: smooth;
+    }
+
+    section {
+      scroll-margin-top: 70px;
+    }
+
     body {
-      background-color: #F7EEE7;
+      background-image: url("homepagebg.png");
       margin: 0;
       color: #3d221a;
       font-family: "Patrick Hand", cursive;
     }
-    
+
     .website-container {
-      width: 1200px;
+      width: 100%;
       max-width: 1200px;
-      margin-left: auto;
-      margin-right: auto;
+      margin: 0 auto;
+      box-sizing: border-box;
     }
-    
+
     header {
       position: sticky;
       top: 0;
       width: 100%;
       background-color: #F7EEE7;
-      border-bottom: 3px solid #211B18;
+      border-bottom: 3px solid #3d221a;
+      box-sizing: border-box;
+      z-index: 100;
     }
-    
+
     nav {
       max-width: 1200px;
-      width: 1200px;
+      width: 100%;
       margin: 0 auto;
       padding: 22px 0;
+      box-sizing: border-box;
+
     }
-  
+
     nav ul {
       list-style-type: none;
       display: flex;
       justify-content: space-between;
       align-items: center;
       width: 100%;
-      margin: 5px;
-      padding: 10px;
+      margin: 0;
+      padding: 0 50px;
       box-sizing: border-box;
     }
+
     nav li {
       text-align: center;
     }
-    
+
     nav a {
       text-decoration: none;
       color: #40271F;
@@ -57,67 +70,100 @@
       font-size: 18px;
       position: relative;
     }
-    
+
     nav a:after {
-    content: "";
-    position: absolute;
-    width: 0;
-    height: 2px;
-    background-color: #40271F;
-    left: 0;
-    bottom: -6px;
-    transition: width 0.3s ease;
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 2px;
+      background-color: currentColor;
+      left: 0;
+      bottom: -6px;
+      transition: width 0.3s ease;
     }
-    
+
     nav a:hover:after {
-    width: 100%;
+      width: 100%;
     }
-    
+
     nav a[href="#home"]:hover {
       color: black;
     }
-    
+
     nav a[href="#noah"]:hover {
-        color: #9e7f71;
+      color: #B87A00;
     }
 
     nav a[href="#sabrina"]:hover {
-        color: #d9a1a6;
+      color: #d9a1a6;
     }
 
     nav a[href="#bruno"]:hover {
-        color: #7a0000;
+      color: #7a0000;
     }
 
     nav a[href="#olivia"]:hover {
-        color: #774144;
+      color: #774144;
     }
 
     nav a[href="#fantasy"]:hover {
-        color: #978fbb;
+      color: #978fbb;
     }
-    
+
     #home {
       text-align: center;
       padding: 5px 0 35px 0;
+      position: relative;
+      overflow: hidden;
     }
-    
+
+    .home-graphic {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+    }
+
+    .home-heart1 {
+      left: 280px;
+      top: 180px;
+      transform: rotate(-12deg);
+    }
+
+    .home-twinkle1 {
+      right: 30px;
+      top: 200px;
+      transform: rotate(10deg);
+    }
+
+    .home-heart2 {
+      right: 30px;
+      bottom: 50px;
+      transform: rotate(-14deg);
+    }
+
+    .home-twinkle2 {
+      left: 25px;
+      bottom: 20px;
+      transform: rotate(-15deg);
+    }
+
     #home h1 {
       font-family: "Bodoni Moda", serif;
-      font-size: 82px;
+      font-size: 100px;
       font-style: italic;
       font-weight: normal;
       margin: 5px 5px 0 0;
       color: #40271F;
     }
-    
+
     #home .subtitle {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 20px;
       font-family: "Patrick Hand", cursive;
-      font-size: 28px;
+      font-size: 34px;
       margin: 0;
     }
 
@@ -127,70 +173,1067 @@
       width: 105px;
       height: 3px;
       background-color: #211B18;
-    } 
+    }
 
     #home .tagline {
-        font-family: "Bodoni Moda", serif;
-        font-style: italic;
+      font-family: "Bodoni Moda", serif;
+      font-style: italic;
+      font-size: 18px;
     }
+
     .intro-columns {
-        display: grid;
-        grid-template-columns: 300px 300px;
-        justify-content: center;
-        align-items: center;
-        gap: 65px;
-        width: 100%;
-        margin: 35px auto 50px auto;
+      display: grid;
+      grid-template-columns: 1fr 500px;
+      justify-content: center;
+      align-items: center;
+      gap: 65px;
+      width: 100%;
+      max-width: 1000px;
+      margin: 30px auto 50px auto;
+      box-sizing: border-box;
     }
-    
+
     .concert-blurb {
-        width: 300px;
-        font-family: "Patrick Hand", cursive;
-        font-size: 20px;
-        line-height: 1.7;
-        text-align: left;
-        color: #40271F;
-        margin: 0;
+      width: auto;
+      font-family: "Patrick Hand", cursive;
+      font-size: 22px;
+      line-height: 1.7;
+      text-align: left;
+      color: #40271F;
+      margin: 0;
     }
-    
+
     .intro-columns img {
-      width: 400px;
-      height: 480px;
+      width: 500px;
+      height: 280px;
       object-fit: cover;
       display: block;
     }
-</style>
-  
-  <body>
-    <div class="website-container">
-      <header>
-       <nav>
-          <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#noah">Noah Kahan</a></li>
-            <li><a href="#sabrina">Sabrina Carpenter</a></li>
-            <li><a href="#bruno">Bruno Mars</a></li>
-            <li><a href="#olivia">Olivia Dean</a></li>
-            <li><a href="#fantasy">Mr. Fantasy</a></li>
-         </ul>
-        </nav>
-      </header>
-    <main>
-        <section id="home">
-          <h1>Soph in Stereo</h1>
-          
-          <p class="subtitle">
-            A CONCERT ARCHIVE
-          </p>
-          
-          <p class="tagline">
-            the nights, music, and memories in between
-          </p>
-          </div>
-      
-            <div class="intro-columns">
 
-        <p class="concert-blurb">
+    .homepage-images {
+      position: relative;
+    }
+
+    .homepage-images .record-graphic {
+      position: absolute;
+      top: -230px;
+      right: 10px;
+      left: auto;
+      width: 200px;
+      height: 200px;
+      object-fit: contain;
+    }
+
+    .homepage-images .disco-graphic {
+      position: absolute;
+      top: -230px;
+      left: -500px;
+      width: 190px;
+      height: 190px;
+      object-fit: contain;
+    }
+
+    .graphic {
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      object-fit: contain;
+      z-index: 2;
+    }
+
+    .click-listen {
+      font-family: "Bodoni Moda", serif;
+      font-style: italic;
+      font-size: 20px;
+      line-height: 1.6;
+      text-align: center;
+      position: relative;
+      color: #f7eee7;
+    }
+
+    #noah {
+      background-image: url("noah/noahbg.png");
+      background-size: cover;
+      background-position: center;
+      height: 550px;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 50px 0;
+    }
+
+    .noah-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: top;
+      height: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .noah-g1 {
+      left: 520px;
+      bottom: 220px;
+      transform: rotate(-8deg);
+    }
+
+    .noah-g2 {
+      left: 530px;
+      bottom: 0px;
+      transform: rotate(6deg);
+    }
+
+    .noah-g3 {
+      left: 920px;
+      top: -40px;
+      transform: rotate(10deg);
+    }
+
+    .noah-text h2 {
+      font-family: "Bodoni Moda", serif;
+      font-size: 100px;
+      font-weight: normal;
+      line-height: 0.5;
+      color: #df9300;
+      font-style: italic;
+      margin: 0;
+    }
+
+    .noah-text p {
+      font-size: 35px;
+      color: #B87A00;
+      line-height: 3;
+      margin-top: 0;
+    }
+
+    .noah-square {
+      width: 360px;
+      height: 280px;
+      box-sizing: border-box;
+      padding: 10px;
+      margin-top: 15px;
+      background-color: #2f3c27;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .noah-square .noah-square-blurb {
+      font-family: "Bodoni Moda", serif;
+      font-style: italic;
+      font-size: 20px;
+      line-height: 1.6;
+      color: beige;
+      margin: 0;
+    }
+
+    .noah-listen {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .noah-text .noah-listen p {
+      font-size: 35px;
+      line-height: 1;
+      color: #B87A00;
+      margin: 0;
+    }
+
+    .album-link {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .noah-text .album-link img {
+      width: 110px;
+      height: 110px;
+      object-fit: cover;
+      display: block;
+      box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .noah-text .album-link:hover img {
+      transform: scale(1.1) rotate(-4deg);
+      box-shadow: 4px 6px 14px rgba(0, 0, 0, 0.5);
+    }
+
+    .polaroid {
+      background-color: beige;
+      padding: 12px 12px 20px 12px;
+      width: 370px;
+      box-sizing: border-box;
+      box-shadow: 3px 5px 12px rgba(0, 0, 0, 0.5);
+      transform: rotate(2deg);
+      position: relative;
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .polaroid p {
+      font-family: "Patrick Hand", cursive;
+      font-size: 19px;
+      color: #40271F;
+      text-align: center;
+      margin: 12px 0 0;
+    }
+
+    .noah-small {
+      top: 170px;
+      left: 400px;
+      transform: rotate(-5deg);
+    }
+
+    #sabrina {
+      background-image: url("sabrina/sabrinabg.png");
+      height: 550px;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 50px 0;
+    }
+
+    .sabrina-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      height: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .sabrina-text h2 {
+      font-family: "Bodoni Moda", serif;
+      font-size: 100px;
+      line-height: 0.6;
+      font-weight: normal;
+      font-style: italic;
+      color: #5c2a33;
+      margin: 0;
+      text-align: right;
+    }
+
+    .sabrina-text p {
+      font-size: 35px;
+      line-height: 0.3;
+      color: #381A1F;
+      text-align: right;
+    }
+
+    .sabrina-polaroid {
+      transform: rotate(-2deg);
+    }
+
+    .sabrina-small {
+      top: 170px;
+      right: 440px;
+      transform: rotate(4deg);
+    }
+
+    .sabrina-square {
+      width: 360px;
+      height: 265px;
+      box-sizing: border-box;
+      position: absolute;
+      top: 200px;
+      right: 0;
+      padding: 10px;
+      margin-top: 15px;
+      margin-left: auto;
+      background-color: #5c2a33;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .sabrina-g1 {
+      right: 920px;
+      top: 360px;
+      transform: rotate(-7deg);
+    }
+
+    .sabrina-g2 {
+      left: 290px;
+      bottom: 210px;
+      transform: rotate(6deg);
+    }
+
+    .sabrina-g3 {
+      right: 910px;
+      top: -60px;
+      transform: rotate(-50deg);
+    }
+
+    .sabrina-square .sabrina-square-blurb {
+      font-family: "Bodoni Moda", serif;
+      font-style: italic;
+      font-size: 20px;
+      line-height: 1.6;
+      color: #f7eee7;
+      text-align: center;
+      margin: 0;
+    }
+
+    .sabrina-listen {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 20px;
+    }
+
+    .sabrina-listen p {
+      font-size: 35px;
+      line-height: 1;
+      color: #f2c9cc;
+      text-align: right;
+    }
+
+    .sabrina-album-link {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .sabrina-text .sabrina-album-link img {
+      width: 110px;
+      height: 110px;
+      object-fit: cover;
+      display: block;
+      box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .sabrina-text .sabrina-album-link:hover img {
+      transform: scale(1.1) rotate(4deg);
+      box-shadow: 4px 6px 14px rgba(0, 0, 0, 0.5);
+    }
+
+    #bruno {
+      background-image: url("bruno/brunobg.png");
+      height: 550px;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 50px 0;
+    }
+
+    .bruno-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      height: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .bruno-text h2 {
+      font-family: "Bodoni Moda", serif;
+      font-size: 100px;
+      line-height: 0.5;
+      font-weight: normal;
+      font-style: italic;
+      color: #ffbf00;
+      margin: 0;
+    }
+
+    .bruno-text p {
+      font-size: 35px;
+      line-height: 2.2;
+      color: #D3A422;
+      margin-top: 0;
+    }
+
+    .bruno-small {
+      top: 170px;
+      left: 400px;
+      transform: rotate(-5deg);
+    }
+
+    .bruno-square {
+      width: 360px;
+      height: 280px;
+      box-sizing: border-box;
+      padding: 10px;
+      margin-top: 15px;
+      background-color: #4a0000;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .bruno-square .bruno-square-blurb {
+      font-family: "Bodoni Moda", serif;
+      font-style: italic;
+      font-size: 20px;
+      line-height: 1.6;
+      color: beige;
+      margin: 0;
+    }
+
+    .bruno-listen {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .bruno-text .bruno-listen p {
+      font-size: 35px;
+      line-height: 1;
+      color: #D3A422;
+      margin: 0;
+    }
+
+    .bruno-album-link {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .bruno-text .bruno-album-link img {
+      width: 110px;
+      height: 110px;
+      object-fit: cover;
+      display: block;
+      box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .bruno-text .bruno-album-link:hover img {
+      transform: scale(1.1) rotate(-4deg);
+      box-shadow: 4px 6px 14px rgba(0, 0, 0, 0.5);
+    }
+
+    .bruno-g1 {
+      left: 380px;
+      bottom: 0;
+      transform: rotate(-10deg);
+    }
+
+    .bruno-g2 {
+      right: -70px;
+      top: -70px;
+      transform: rotate(7deg);
+    }
+
+    .bruno-g3 {
+      right: -70px;
+      bottom: -75px;
+      transform: rotate(35deg);
+    }
+
+    #olivia {
+      background-image: url("olivia/oliviabg.png");
+      height: 550px;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 50px 0;
+    }
+
+    .olivia-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      height: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .olivia-text {
+      text-align: right;
+    }
+
+    .olivia-text h2 {
+      font-family: "Bodoni Moda", serif;
+      font-size: 100px;
+      line-height: 0.5;
+      font-weight: normal;
+      font-style: italic;
+      color: #f2c9cc;
+      margin: 0;
+    }
+
+    .olivia-text p {
+      font-size: 35px;
+      line-height: 2.2;
+      color: #E38C92;
+      margin-top: 0;
+    }
+
+    .olivia-polaroid {
+      transform: rotate(-2deg);
+    }
+
+    .olivia-small {
+      top: 170px;
+      right: 440px;
+      transform: rotate(4deg);
+    }
+
+    .olivia-square {
+      position: absolute;
+      top: 150px;
+      right: 0;
+      width: 360px;
+      height: 280px;
+      box-sizing: border-box;
+      padding: 10px;
+      background-color: #4a2123;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .olivia-square .olivia-square-blurb {
+      font-family: "Bodoni Moda", serif;
+      font-style: italic;
+      font-size: 20px;
+      line-height: 1.6;
+      color: #f7eee7;
+      text-align: right;
+      margin: 0;
+    }
+
+    .olivia-listen {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 20px;
+    }
+
+    .olivia-text .olivia-listen p {
+      font-size: 35px;
+      line-height: 1;
+      color: #f2c9cc;
+      margin: 0;
+      text-align: center;
+    }
+
+    .olivia-album-link {
+      display: block;
+    }
+
+    .olivia-text .olivia-album-link img {
+      width: 110px;
+      height: 110px;
+      object-fit: cover;
+      display: block;
+      box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .olivia-text .olivia-album-link:hover img {
+      transform: scale(1.1) rotate(4deg);
+      box-shadow: 4px 6px 14px rgba(0, 0, 0, 0.5);
+    }
+
+    .olivia-g1 {
+      left: 490px;
+      bottom: 0;
+      transform: rotate(8deg);
+    }
+
+    .olivia-g2 {
+      left: -60px;
+      top: 350px;
+      transform: rotate(-9deg);
+    }
+
+    .olivia-g3 {
+      right: 550px;
+      top: 30px;
+      transform: rotate(12deg);
+    }
+
+    #fantasy {
+      background-image: url("fantasy/fantasybg.png");
+      height: 550px;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 50px 0;
+    }
+
+    .fantasy-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      height: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .fantasy-text h2 {
+      font-family: "Bodoni Moda", serif;
+      font-size: 100px;
+      line-height: 0.5;
+      font-weight: normal;
+      font-style: italic;
+      color: #433d6e;
+      margin: 0;
+    }
+
+    .fantasy-text p {
+      font-size: 35px;
+      line-height: 2.2;
+      color: #312d52;
+      margin-top: 0;
+    }
+
+    .fantasy-small {
+      top: 170px;
+      left: 400px;
+      transform: rotate(-5deg);
+    }
+
+    .polaroid-small {
+      position: absolute;
+      width: 280px;
+      padding: 10px 10px 16px 10px;
+      z-index: 1;
+    }
+
+    .polaroid-small img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .polaroid-small p {
+      font-size: 16px;
+      margin: 8px 0 0;
+    }
+
+    .fantasy-square {
+      width: 360px;
+      height: 280px;
+      box-sizing: border-box;
+      padding: 10px;
+      margin-top: 15px;
+      background-color: #2e2a4a;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .fantasy-square .fantasy-square-blurb {
+      font-family: "Bodoni Moda", serif;
+      font-style: italic;
+      font-size: 20px;
+      line-height: 1.6;
+      color: #f7eee7;
+      margin: 0;
+    }
+
+    .fantasy-listen {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .fantasy-text .fantasy-listen p {
+      font-size: 35px;
+      line-height: 1;
+      color: #d9d4f2;
+      margin: 0;
+    }
+
+    .fantasy-album-link {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .fantasy-text .fantasy-album-link img {
+      width: 110px;
+      height: 110px;
+      object-fit: cover;
+      display: block;
+      box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .fantasy-text .fantasy-album-link:hover img {
+      transform: scale(1.1) rotate(-4deg);
+      box-shadow: 4px 6px 14px rgba(0, 0, 0, 0.5);
+    }
+
+    .fantasy-g1 {
+      left: 520px;
+      bottom: 200px;
+      transform: rotate(60deg);
+    }
+
+    .fantasy-g2 {
+      right: -70px;
+      top: -50px;
+      transform: rotate(12deg);
+    }
+
+    .fantasy-g3 {
+      right: -70px;
+      bottom: -75px;
+      transform: rotate(35deg);
+    }
+
+    footer {
+      background-color: #F7EEE7;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 20;
+      margin: 0;
+      border-top: 3px solid #3d221a;
+      text-align: center;
+    }
+
+    .footer-copy {
+      font-size: 16px;
+      color: #3d221a;
+      margin: 0;
+      padding-top: 25px 0;
+      border-top: none;
+    }
+
+    @media (min-width: 601px) {
+      body {
+        min-width: 1200px;
+      }
+    }
+
+    @media (max-width: 600px) {
+
+      section {
+        scroll-margin-top: 30px;
+      }
+      
+      nav {
+        padding: 9px 0;
+      }
+
+      nav ul {
+        padding: 0 12px;
+      }
+
+      nav a {
+        font-size: 8px;
+      }
+
+      #home h1 {
+        font-size: 34px;
+      }
+
+      #home .subtitle {
+        font-size: 12px;
+        gap: 7px;
+      }
+
+      #home .subtitle:before,
+      #home .subtitle:after {
+        width: 36px;
+        height: 2px;
+      }
+
+      #home .tagline {
+        font-size: 7px;
+      }
+
+      .intro-columns {
+        grid-template-columns: 1fr 170px;
+        gap: 22px;
+        max-width: 340px;
+        margin: 10px auto 17px auto;
+      }
+
+      .concert-blurb {
+        font-size: 8px;
+      }
+
+      .intro-columns img {
+        width: 170px;
+        height: 95px;
+      }
+
+      .homepage-images .record-graphic {
+        top: -78px;
+        right: 3px;
+        width: 68px;
+        height: 68px;
+      }
+
+      .homepage-images .disco-graphic {
+        top: -78px;
+        left: -170px;
+        width: 65px;
+        height: 65px;
+      }
+
+      #home .home-graphic {
+        width: 27px;
+        height: 27px;
+      }
+
+      .home-heart1 {
+        left: 27px;
+        top: 14px;
+      }
+
+      .home-twinkle1 {
+        right: 27px;
+        top: 20px;
+      }
+
+      .home-heart2 {
+        right: 20px;
+        bottom: 41px;
+      }
+
+      .home-twinkle2 {
+        left: 20px;
+        bottom: 27px;
+      }
+
+      #noah,
+      #sabrina,
+      #bruno,
+      #olivia,
+      #fantasy {
+        height: 187px;
+        padding: 17px;
+      }
+
+      .noah-content,
+      .sabrina-content,
+      .bruno-content,
+      .olivia-content,
+      .fantasy-content {
+        max-width: 340px;
+      }
+
+      .noah-text h2,
+      .sabrina-text h2,
+      .bruno-text h2,
+      .olivia-text h2,
+      .fantasy-text h2 {
+        font-size: 34px;
+      }
+
+      .noah-text p,
+      .sabrina-text p,
+      .bruno-text p,
+      .olivia-text p,
+      .fantasy-text p {
+        font-size: 12px;
+      }
+
+      .noah-square,
+      .bruno-square,
+      .fantasy-square {
+        width: 122px;
+        height: 95px;
+        padding: 3px;
+        margin-top: 5px;
+      }
+
+      .sabrina-square {
+        width: 122px;
+        height: 90px;
+        padding: 3px;
+        top: 68px;
+        margin-top: 0;
+      }
+
+      .olivia-square {
+        width: 122px;
+        height: 95px;
+        padding: 3px;
+        top: 51px;
+      }
+
+      .noah-square .noah-square-blurb,
+      .sabrina-square .sabrina-square-blurb,
+      .bruno-square .bruno-square-blurb,
+      .olivia-square .olivia-square-blurb,
+      .fantasy-square .fantasy-square-blurb {
+        font-size: 7px;
+      }
+
+      .noah-listen,
+      .sabrina-listen,
+      .bruno-listen,
+      .olivia-listen,
+      .fantasy-listen {
+        gap: 7px;
+      }
+
+      .noah-text .noah-listen p,
+      .sabrina-listen p,
+      .bruno-text .bruno-listen p,
+      .olivia-text .olivia-listen p,
+      .fantasy-text .fantasy-listen p {
+        font-size: 12px;
+      }
+
+      .click-listen {
+        font-size: 7px;
+      }
+
+      .noah-text .album-link img,
+      .sabrina-text .sabrina-album-link img,
+      .bruno-text .bruno-album-link img,
+      .olivia-text .olivia-album-link img,
+      .fantasy-text .fantasy-album-link img {
+        width: 37px;
+        height: 37px;
+      }
+
+      .polaroid {
+        width: 126px;
+        padding: 4px 4px 7px 4px;
+      }
+
+      .polaroid img {
+        height: 129px;
+      }
+
+      .polaroid p {
+        font-size: 7px;
+        margin: 4px 0 0;
+      }
+
+      .polaroid-small {
+        width: 95px;
+        padding: 3px 3px 5px 3px;
+      }
+
+      .polaroid-small img {
+        height: 58px;
+      }
+
+      .noah-small,
+      .bruno-small,
+      .fantasy-small {
+        top: 58px;
+        left: 136px;
+      }
+
+      .sabrina-small,
+      .olivia-small {
+        top: 58px;
+        right: 150px;
+      }
+
+      .graphic {
+        width: 58px;
+        height: 58px;
+      }
+      
+      .noah-g1 { 
+        left: 190px;   
+        top: 17px; 
+      }
+      
+      .noah-g2 { 
+        left: 180px;   
+        bottom: -10px; 
+      }
+      
+      .noah-g3 { 
+        left: 320px;  
+        top: -20px; 
+      }
+  
+      .sabrina-g1 { 
+        right: 190px; 
+        top: 24px; 
+      }
+      .sabrina-g2 { 
+        left: -30px;   
+        bottom: -20px; 
+      }
+      .sabrina-g3 { 
+        right: 309px; 
+        top: -20px; 
+      }
+
+      .bruno-g1 {
+        left: 129px;
+      }
+
+      .bruno-g2,
+      .fantasy-g2 {
+        right: -24px;
+        top: -14px;
+      }
+
+      .bruno-g3,
+      .fantasy-g3 {
+        right: -24px;
+        bottom: -26px;
+      }
+
+      .olivia-g1 {
+        left: 167px;
+      }
+
+      .olivia-g2 {
+        left: -20px;
+        top: 119px;
+      }
+
+      .olivia-g3 {
+        right: 187px;
+        top: 10px;
+      }
+
+      .fantasy-g1 {
+        left: 177px;
+        bottom: 68px;
+      }
+
+      .footer-copy {
+        font-size: 8px;
+        padding-top: 12px;
+      }
+    }
+  </style>
+
+  <body>
+    <header>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#noah">Noah Kahan</a></li>
+          <li><a href="#sabrina">Sabrina Carpenter</a></li>
+          <li><a href="#bruno">Bruno Mars</a></li>
+          <li><a href="#olivia">Olivia Dean</a></li>
+          <li><a href="#fantasy">Mr. Fantasy</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <section id="home">
+        <h1>Soph in Stereo</h1>
+
+        <p class="subtitle">
+          A CONCERT ARCHIVE
+        </p>
+
+        <p class="tagline">
+          the nights, music, and memories in between
+        </p>
+
+        <div class="intro-columns">
+
+          <p class="concert-blurb">
             There is something special about live music.
             The feeling of standing in a crowd, singing
             along to your favourite songs, and sharing
@@ -199,28 +1242,199 @@
             collection of the concerts, artists, and
             unforgettable memories that have become
             part of my story.
-        </p>
+          </p>
+          <div class="homepage-images">
+            <img src="homepage.png" alt="A photo of me at a concert" class="">
+            <img src="record.png" alt="record vinyl graphic" class="record-graphic">
+            <img src="disco.png" alt="disco ball graphic" class="disco-graphic">
+          </div>
+        </div>
+        <img src="heart.png" alt="" class="home-graphic home-heart1">
+        <img src="twinkle.png" alt="" class="home-graphic home-twinkle1">
+        <img src="heart.png" alt="" class="home-graphic home-heart2">
+        <img src="twinkle.png" alt="" class="home-graphic home-twinkle2">
+      </section>
 
-        <img src="IMG_5620.jpeg" alt="A concert memory">
-      
-        <section id="noah">
-        <!--noah kahan content here -->
-        </section>
-        <section id="sabrina">
-        <!--sabrina carpenter content here-->
-        </section>
-        <section id="bruno">
-        <!-- bruno mars content here -->
-        </section>
-        <section id="olivia">
-        <!--olivia dean content here -->
-        </section>
-        <section id="fantasy">
-        <!-- mr. fantasy content here -->
-        </section>
-      
+      <section id="noah">
+        <div class="noah-content">
+
+          <div class="noah-text">
+            <h2>Noah Kahan</h2>
+            <p>the folk collection</p>
+            <div class="noah-square">
+              <p class="noah-square-blurb">
+                To see such a big artist in my hometown for my first concert was a gift! Truly, an unforgettable experience. I left with my voice completely gone.
+              </p>
+
+              <div class="noah-listen">
+                <a class="album-link" href="https://open.spotify.com/track/07UFnnK3uPIuKv5Rs9TmXl?autoplay_ok=1" target="_blank" rel="noopener">
+                  <img src="noah/noahalbum.jpg" alt="Noah Kahan album cover">
+                </a>
+                <p>← FAV SONG!<br><span class="click-listen">click to listen!</span></p>
+              </div>
+            </div>
+          </div>
+          <div class="polaroid">
+            <img src="noah/noah1.jpeg" alt="Noah Kahan concert">
+            <p> Budweiser Gardens · 04.18.24 </p>
+          </div>
+          <div class="polaroid polaroid-small noah-small">
+            <img src="noah/noah2.jpeg" alt="four people walking down the street in Noah Kahan merch">
+          </div>
+          <img src="noah/noah-oj.png" alt="a graphic of a ghost" class="graphic noah-g1">
+          <img src="noah/noah-ghost.png" alt="a graphic of oj" class="graphic noah-g2">
+          <img src="noah/noah-vermont.png" alt="a graphic of the vermont state" class="graphic noah-g3">
+        </div>
+      </section>
+      <section id="sabrina">
+        <div class="sabrina-content">
+
+          <div class="polaroid sabrina-polaroid">
+            <img src="sabrina/sabrina1.png" alt="Sabrina Carpenter concert">
+            <p>Scotiabank Arena · 09.25.24</p>
+          </div>
+
+          <div class="sabrina-text">
+            <h2>Sabrina Carpenter</h2>
+            <p>the pop collection</p>
+
+            <div class="sabrina-square">
+              <p class="sabrina-square-blurb">
+                Pink, glittery, and so much fun. Toronto brought the loudest, happiest crowd, and Sabrina gave us a night I'll never forget.
+              </p>
+              <div class="sabrina-listen">
+                <p>FAV SONG! →<br><span class="click-listen">click to listen!</span></p>
+                <a class="sabrina-album-link" href="https://open.spotify.com/track/5kcuHw8WtxauIWI5crMcLM" target="_blank" rel="noopener">
+                  <img src="sabrina/sabrinaalbum.jpg" alt="Sabrina Carpenter album cover">
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="polaroid polaroid-small sabrina-small">
+            <img src="sabrina/sabrina2.jpg" alt="two people looking out to the Sabrina Carpenter Stage">
+          </div>
+
+          <img src="sabrina/sabrina-kiss.png" alt="a graphic of a lipstick kiss" class="graphic sabrina-g1">
+          <img src="sabrina/sabrina-espresso.png" alt="a graphic of espresso in a blue mug" class="graphic sabrina-g2">
+          <img src="sabrina/sabrina-bow.png" alt="a graphic of a pink bow" class="graphic sabrina-g3">
+
+        </div>
+      </section>
+      <section id="bruno">
+        <div class="bruno-content">
+
+          <div class="bruno-text">
+            <h2>Bruno Mars</h2>
+            <p>the funk collection</p>
+
+            <div class="bruno-square">
+              <p class="bruno-square-blurb">
+                My first stadium show in another country, and getting to Detroit was a whole adventure in itself. Bruno made every mile worth it. The experience was unreal.
+              </p>
+
+              <div class="bruno-listen">
+                <a class="bruno-album-link" href="https://open.spotify.com/track/2mrZYZGmPFV3QOyYPZ1zsn" target="_blank" rel="noopener">
+                  <img src="bruno/brunoalbum.jpg" alt="Bruno Mars album cover">
+                </a>
+                <p>← FAV SONG!<br><span class="click-listen">click to listen!</span></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="polaroid">
+            <img src="bruno/bruno1.jpeg" alt="Bruno Mars concert">
+            <p>Ford Field · 05.10.26</p>
+          </div>
+
+          <div class="polaroid polaroid-small bruno-small">
+            <img src="bruno/bruno2.png" alt="four people smiling with the Bruno Mars stage behind them">
+          </div>
+
+          <img src="bruno/bruno-777.png" alt="graphic of 777" class="graphic bruno-g1">
+          <img src="bruno/bruno-jukebox.png" alt="graphic of a jukebox" class="graphic bruno-g2">
+          <img src="bruno/bruno-monkey.png" alt="graphic of a smiling monkey wearing sunglasses" class="graphic bruno-g3">
+
+        </div>
+      </section>
+      <section id="olivia">
+        <div class="olivia-content">
+
+          <div class="polaroid olivia-polaroid">
+            <img src="olivia/olivia1.jpeg" alt="Olivia Dean concert">
+            <p>Scotiabank Arena · 08.04.26</p>
+          </div>
+
+          <div class="olivia-text">
+            <h2>Olivia Dean</h2>
+            <p>the soul collection</p>
+
+            <div class="olivia-square">
+              <p class="olivia-square-blurb">
+                Mom and I's first concert together! There were tears, laughs, dancing, and singing. Olivia made it such an emotionally captivating experience.
+              </p>
+              <div class="olivia-listen">
+                <p>FAV SONG! →<br><span class="click-listen">click to listen!</span></p>
+                <a class="olivia-album-link" href="YOUR-SPOTIFY-LINK" target="_blank" rel="noopener">
+                  <img src="olivia/oliviaalbum.jpg" alt="Olivia Dean album cover">
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="polaroid polaroid-small olivia-small">
+            <img src="olivia/olivia2.png" alt="two people smiling infront of an Olivia Dean concert sign">
+          </div>
+
+          <img src="olivia/olivia-flowers.png" alt="graphic of a bouquet of flowers" class="graphic olivia-g1">
+          <img src="olivia/olivia-wine.png" alt="graphic of a glass of wine" class="graphic olivia-g2">
+          <img src="olivia/olivia-dance.png" alt="graphic of olivia dancing" class="graphic olivia-g3">
+
+        </div>
+      </section>
+      <section id="fantasy">
+        <div class="fantasy-content">
+
+          <div class="fantasy-text">
+            <h2>Mr. Fantasy</h2>
+            <p>the groovy collection</p>
+
+            <div class="fantasy-square">
+              <p class="fantasy-square-blurb">
+                A small venue with a crowd that sings like it's a stadium. Going with my best friends made Mr. Fantasy's show one of the most entertaining nights ever!
+              </p>
+
+              <div class="fantasy-listen">
+                <a class="fantasy-album-link" href="https://open.spotify.com/track/6QTmHBj5D1O4fCckWngn2K?si=58d99b51d3fa4223" target="_blank" rel="noopener">
+                  <img src="fantasy/fantasyalbum.jpg" alt="Mr. Fantasy album cover">
+                </a>
+                <p>← FAV SONG!<br><span class="click-listen">click to listen!</span></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="polaroid">
+            <img src="fantasy/fantasy1.jpeg" alt="Mr. Fantasy concert">
+            <p>The Opera House · 10.24.26</p>
+          </div>
+
+          <div class="polaroid polaroid-small fantasy-small">
+            <img src="fantasy/fantasy2.png" alt="Six people smiling infront of the Mr. Fantasy stage">
+          </div>
+
+          <img src="fantasy/fantasy-guitar.png" alt="graphic of a red guitar" class="graphic fantasy-g1">
+          <img src="fantasy/fantasy-disco.png" alt="graphic of a discoball" class="graphic fantasy-g2">
+          <img src="fantasy/fantasy-glasses.png" alt="graphic of vintage sunglasses" class="graphic fantasy-g3">
+
+        </div>
+      </section>
+
       <footer>
-      <!-- footer content-->
+        <div class="footer-content">
+          <p class="footer-copy">© 2026 Soph in Stereo · A Concert Archive</p>
+        </div>
       </footer>
+
+    </main>
   </body>
 </html>
